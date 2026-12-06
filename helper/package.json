@@ -1,0 +1,13 @@
+{
+  "name": "cast-helper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cast by ACEEN desktop companion — streams cursor, click and shortcut telemetry to Cast while recording",
+  "main": "cast-helper.mjs",
+  "scripts": { "start": "node cast-helper.mjs" },
+  "dependencies": {
+    "uiohook-napi": "^1.5.4",
+    "ws": "^8.18.0"
+  }
+}

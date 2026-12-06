@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+certs
+helper/node_modules
+*.log
+tests/out
+release
+electron/defaults.json
+*.tsbuildinfo

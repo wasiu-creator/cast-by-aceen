@@ -1,0 +1,57 @@
+# Desktop installers for Cast by ACEEN.  npm run dist:win | dist:linux | dist:mac
+appId: com.aceen.cast
+productName: Cast
+copyright: © 2026 ACEEN
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - electron/**
+  - package.json
+  - "!**/*.map"
+  - "!**/node_modules/**/*.{exe,bat,cmd,ps1}"   # e.g. ssh2 bundles a Pageant helper Cast never runs
+asar: true
+asarUnpack:
+  - node_modules/uiohook-napi/**
+# uiohook-napi ships N-API prebuilds for every platform, so nothing is compiled here.
+npmRebuild: false
+afterPack: build/after-pack.cjs
+buildDependenciesFromSource: false
+electronLanguages: [en-US]
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+  artifactName: Cast-Setup-${version}.${ext}
+  # Icon/version are stamped by build/after-pack.cjs (no Wine needed). Set CSC_LINK to sign on Windows.
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Cast
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  uninstallDisplayName: Cast by ACEEN
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+linux:
+  target: [AppImage]
+  executableName: cast
+  syncDesktopName: true
+  icon: build/icons
+  category: Graphics
+  artifactName: Cast-${version}-x86_64.${ext}
+  synopsis: Screen recording, screenshots and polish
+mac:
+  target: [dmg]
+  icon: build/icon.png
+  category: public.app-category.productivity
+  artifactName: Cast-${version}-mac.${ext}
+  extendInfo:
+    NSCameraUsageDescription: Cast shows your webcam in recordings.
+    NSMicrophoneUsageDescription: Cast records your voice with your screen.
