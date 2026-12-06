@@ -49,6 +49,7 @@
   },
   "main": "electron/main.cjs",
   "author": "ACEEN",
+  "license": "MIT",
   "homepage": "https://aceen.com",
   "desktopName": "cast.desktop"
 }

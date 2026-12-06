@@ -412,4 +412,4 @@ On Windows, open **Settings → Apps → Installed apps**, find **Cast**, click 
 
 ---
 
-<sub>Cast by ACEEN · version 1.1.2 · For building Cast from source, see the [developer notes](docs/DEVELOPERS.md).</sub>
+<sub>Cast by ACEEN · version 1.1.2 · Free and open source under the [MIT licence](LICENSE) · For building Cast from source, see the [developer notes](docs/DEVELOPERS.md).</sub>
