@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cast by ACEEN — free screen recorder and screenshot tool</title>
+<meta name="description" content="Take screenshots and record your screen, then share a polished video or GIF. Cast zooms in on your clicks automatically. Free and open source for Windows and Linux. Nothing is uploaded.">
+<link rel="canonical" href="https://wasiu-creator.github.io/cast-by-aceen/">
+<link rel="icon" type="image/png" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#004C52">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cast by ACEEN">
+<meta property="og:title" content="Cast by ACEEN — record your screen, Cast polishes it for you">
+<meta property="og:description" content="Screenshots, screen recordings, automatic zoom on clicks, MP4 and GIF export. Free, open source, nothing uploaded.">
+<meta property="og:url" content="https://wasiu-creator.github.io/cast-by-aceen/">
+<meta property="og:image" content="https://wasiu-creator.github.io/cast-by-aceen/images/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wasiu-creator.github.io/cast-by-aceen/images/social-preview.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cast by ACEEN","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11, Linux","softwareVersion":"1.1.2","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/wasiu-creator/cast-by-aceen/releases/latest","publisher":{"@type":"Organization","name":"ACEEN"}}
+</script>
+<style>
+:root{--teal:#004C52;--ink:#01544B;--deep:#002a2e;--gold:#FDB902;--rec:#F80001;--paper:#F8F8F8;--text:#12302f;--muted:#4b6866;--line:#dce8e6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:#fff;line-height:1.55}
+a{color:var(--teal)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+nav .brand img{height:38px;width:auto}
+nav .links{margin-left:auto;display:flex;gap:22px;align-items:center;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;color:var(--text)}
+nav .links a:hover{color:var(--teal)}
+nav .links a.btn,nav .links a.btn:hover{color:#fff}
+@media(max-width:720px){nav .links a:not(.btn){display:none}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;border-radius:14px;padding:14px 22px;font-size:17px;transition:transform .12s,filter .12s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn-gold{background:var(--gold);color:var(--deep)}
+.btn-ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff40}
+.btn-sm{padding:9px 16px;font-size:15px;border-radius:11px}
+.btn-teal{background:var(--teal);color:#fff}
+/* hero */
+.hero{background:radial-gradient(circle at 85% 10%,#0b6b70 0,var(--teal) 42%,var(--deep) 100%);color:#fff;padding:72px 0 88px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff30;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--rec);display:inline-block}
+.hero h1{font-size:clamp(34px,4.4vw,52px);line-height:1.08;margin:20px 0 18px;font-weight:800;letter-spacing:-.5px}
+.hero h1 span{color:var(--gold)}
+.hero p.lead{font-size:20px;color:#d3e9e7;margin:0 0 30px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.small{font-size:14px;color:#a9cdca;margin-top:16px}
+.small a{color:#fff}
+.shot{border-radius:18px;border:3px solid var(--gold);box-shadow:0 30px 70px #0009;background:#000}
+.caption{font-size:14px;color:#a9cdca;margin-top:12px;text-align:center}
+/* sections */
+section{padding:84px 0}
+section.alt{background:var(--paper)}
+h2{font-size:clamp(28px,3.5vw,40px);line-height:1.15;margin:0 0 12px;letter-spacing:-.3px}
+.sub{font-size:19px;color:var(--muted);margin:0 0 44px;max-width:720px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:900px){.grid3,.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid3,.grid4{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.card .ic{width:46px;height:46px;border-radius:12px;background:#e6f2f1;display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted)}
+/* feature rows */
+.feature{display:grid;grid-template-columns:1fr 1.25fr;gap:52px;align-items:center;margin-bottom:76px}
+.feature:last-child{margin-bottom:0}
+.feature.flip .txt{order:2}
+@media(max-width:900px){.feature{grid-template-columns:1fr;gap:24px}.feature.flip .txt{order:0}}
+.feature h3{font-size:28px;margin:0 0 10px;line-height:1.2}
+.feature .kicker{color:var(--ink);font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:13px}
+.feature ul{padding-left:0;list-style:none;margin:16px 0 0}
+.feature li{padding-left:30px;position:relative;margin-bottom:10px}
+.feature li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--deep);font-weight:800;font-size:13px;display:grid;place-items:center}
+.frame{border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 50px #00303022;overflow:hidden;background:#fff}
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;position:relative}
+.step::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--deep);font-weight:800;display:grid;place-items:center;font-size:19px;margin-bottom:14px}
+.step h3{margin:0 0 6px;font-size:19px}
+.step p{margin:0;color:var(--muted)}
+.note{margin-top:26px;background:#fff7dc;border:1px solid #f3d98a;border-radius:14px;padding:16px 20px;color:#5c4500}
+code,pre{font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+pre{background:var(--deep);color:#e6f4f2;border-radius:14px;padding:16px 86px 16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:10px 0 0;position:relative}
+.copy{position:absolute;top:10px;right:10px;background:#ffffff1f;color:#fff;border:1px solid #ffffff33;border-radius:8px;padding:4px 10px;font:600 13px system-ui;cursor:pointer}
+.copy:hover{background:#ffffff33}
+details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:#fff;margin-bottom:12px}
+details summary{font-weight:700;cursor:pointer;font-size:17px}
+details p{margin:10px 0 0;color:var(--muted)}
+/* download */
+.dl{background:radial-gradient(circle at 15% 0,#0b6b70 0,var(--teal) 45%,var(--deep) 100%);color:#fff;text-align:center}
+.dl .sub{color:#cfe6e4;margin-left:auto;margin-right:auto}
+.dl .grid3{text-align:left;max-width:900px;margin:0 auto}
+.dl .card{background:#ffffff10;border-color:#ffffff2a;color:#fff}
+.dl .card p{color:#cfe6e4}
+.dl .card .btn{margin-top:16px}
+footer{background:var(--deep);color:#a9cdca;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Cast by ACEEN home"><img src="images/logo.png" alt="Cast by ACEEN" width="120" height="38"></a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/wasiu-creator/cast-by-aceen#readme">User guide</a>
+      <a class="btn btn-teal btn-sm" href="#download">Download</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="badge"><i></i> Free · Open source · Version 1.1.2</span>
+      <h1>Record your screen.<br><span>Cast polishes it for you.</span></h1>
+      <p class="lead">Take screenshots and screen recordings, and get a polished video or GIF. Cast zooms in where you click, frames your recording and adds your webcam. No editing skills needed.</p>
+      <div class="cta">
+        <a class="btn btn-gold" id="primary" href="https://github.com/wasiu-creator/cast-by-aceen/releases/download/v1.1.2/Cast-Setup-1.1.2.exe">⬇ <span id="primary-label">Download for Windows</span></a>
+        <a class="btn btn-ghost" href="https://github.com/wasiu-creator/cast-by-aceen">★ View on GitHub</a>
+      </div>
+      <p class="small" id="other">Windows 10 and 11 · Also for <a href="https://github.com/wasiu-creator/cast-by-aceen/releases/download/v1.1.2/Cast-1.1.2-x86_64.AppImage">Linux</a> · Nothing is uploaded</p>
+    </div>
+    <div>
+      <img class="shot" src="images/onboarding-sample.gif" width="640" height="360" alt="A 10-second onboarding walkthrough made with Cast: the video zooms into each click and shows the presenter in a round webcam bubble">
+      <p class="caption">Made with Cast in one go. The zooms, background and webcam bubble were added automatically.</p>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything you need to show how something works</h2>
+    <p class="sub">Use it for training, onboarding, support answers, product demos and quick "here's how" messages.</p>
+    <div class="grid4">
+      <div class="card"><div class="ic">📸</div><h3>Screenshots</h3><p>Capture a region, a window or the full screen, with an optional 3, 5 or 10-second timer.</p></div>
+      <div class="card"><div class="ic">✏️</div><h3>Annotate</h3><p>Add arrows, boxes, numbered steps and notes. Blur or pixelate private details.</p></div>
+      <div class="card"><div class="ic">🎥</div><h3>Record</h3><p>Record your screen with your voice, computer sound and webcam.</p></div>
+      <div class="card"><div class="ic">✨</div><h3>Auto-polish</h3><p>Automatic zoom on clicks, a smooth cursor, a styled background, then export to MP4 or GIF.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="feature">
+      <div class="txt">
+        <span class="kicker">Screenshots</span>
+        <h3>Point it out, number the steps, hide what's private</h3>
+        <p>Press <b>Alt + Shift + S</b> from any app, drag a box, and the screenshot opens ready to mark up.</p>
+        <ul>
+          <li>Arrows, boxes, circles, highlighter and text notes</li>
+          <li>Numbered step badges for "do this, then this"</li>
+          <li>Blur and pixelate that really remove the hidden details</li>
+          <li>Copy, save as PNG or JPG, or pin it on top of your screen</li>
+        </ul>
+      </div>
+      <div class="frame"><img src="images/annotate.png" width="1280" height="800" alt="The Cast screenshot editor with a box, numbered steps, an arrow, a note and a blurred name" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="txt">
+        <span class="kicker">Recording</span>
+        <h3>Record without getting in your own way</h3>
+        <p>Pick the whole screen, one window or a region. While you record, Cast shows only a small control bar and your webcam bubble. Neither appears in the video.</p>
+        <ul>
+          <li>Microphone and computer sound, each with a level meter</li>
+          <li>Webcam bubble so you can see yourself</li>
+          <li>Pause, resume, and a 3-second countdown</li>
+          <li>Start and stop with <b>Alt + Shift + R</b> from any app</li>
+        </ul>
+      </div>
+      <div class="frame"><img src="images/while-recording.png" width="1280" height="760" alt="While recording: a small control bar at the top of the screen and a round webcam bubble in the corner" loading="lazy"></div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <span class="kicker">Editing</span>
+        <h3>The editing is mostly done when you press Stop</h3>
+        <p>Cast zooms in on every click, puts your recording on a clean background and places your webcam neatly in the corner. You can adjust anything, or nothing.</p>
+        <ul>
+          <li>Auto-zoom from clicks, or Smart detect from on-screen activity</li>
+          <li>Backgrounds, rounded corners and shapes for slides, phones or social posts</li>
+          <li>Blur or replace the background behind you, on your own computer</li>
+          <li>Trim the start and end, and show the keyboard shortcuts you pressed</li>
+        </ul>
+      </div>
+      <div class="frame"><img src="images/editor.png" width="1280" height="800" alt="The Cast video editor with a zoomed-in preview, timeline and settings panel" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="txt">
+        <span class="kicker">Sharing</span>
+        <h3>A video or a GIF, ready to paste</h3>
+        <p>Export an MP4 at 720p, 1080p or 4K, or an animated GIF that plays inside emails and chats. <b>Copy</b> puts the file itself on your clipboard, so you can paste it anywhere.</p>
+        <ul>
+          <li>Every capture is kept in a library with folders</li>
+          <li>Sort, browse page by page, and move or delete several at once</li>
+          <li>Saved files go to your Documents folder</li>
+        </ul>
+      </div>
+      <div class="frame"><img src="images/export-gif-done.png" width="1280" height="800" alt="The Cast export window with a finished GIF, ready to copy or save" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Up and running in two minutes</h2>
+    <p class="sub">No account, no sign-up, no settings to learn first.</p>
+    <div class="steps">
+      <div class="step"><h3>Download and install</h3><p>Run the installer and click Next, Install, Finish. You don't need an administrator password.</p></div>
+      <div class="step"><h3>Capture</h3><p>Click <b>Screenshot</b> or <b>New recording</b>, or use a shortcut from any app.</p></div>
+      <div class="step"><h3>Share</h3><p>Cast polishes it. Click <b>Copy</b> or <b>Save</b> and send it.</p></div>
+    </div>
+    <div class="note"><b>Windows shows "Windows protected your PC"?</b> That's normal for a new app. Click <b>More info</b>, then <b>Run anyway</b>.</div>
+
+    <h3 style="margin:44px 0 4px;font-size:22px">Prefer one line? (optional)</h3>
+    <p style="margin:0;color:var(--muted)">Windows: press the Windows key, type <b>PowerShell</b>, press Enter, then paste this and press Enter.</p>
+    <pre id="ps">$f="$env:TEMP\Cast-Setup-1.1.2.exe"; Invoke-WebRequest "https://github.com/wasiu-creator/cast-by-aceen/releases/download/v1.1.2/Cast-Setup-1.1.2.exe" -OutFile $f; Start-Process $f</pre>
+    <p style="margin:18px 0 0;color:var(--muted)">Linux: paste this into a Terminal.</p>
+    <pre id="sh">curl -L -o ~/Cast.AppImage https://github.com/wasiu-creator/cast-by-aceen/releases/download/v1.1.2/Cast-1.1.2-x86_64.AppImage &amp;&amp; chmod +x ~/Cast.AppImage &amp;&amp; ~/Cast.AppImage</pre>
+    <p style="margin:18px 0 0;color:var(--muted)">Or, if you use an AI assistant that can run commands on your computer, paste this sentence into it:</p>
+    <pre id="ai">Please install Cast by ACEEN on this computer. On Windows, download https://github.com/wasiu-creator/cast-by-aceen/releases/download/v1.1.2/Cast-Setup-1.1.2.exe to my temp folder and start it. On Linux, download https://github.com/wasiu-creator/cast-by-aceen/releases/download/v1.1.2/Cast-1.1.2-x86_64.AppImage to my home folder, make it executable and run it. Tell me before you run anything.</pre>
+  </div>
+</section>
+
+<section class="alt" id="privacy">
+  <div class="wrap">
+    <div class="grid3">
+      <div class="card"><div class="ic">🔒</div><h3>Private by design</h3><p>Your screenshots and recordings stay on your computer. Cast does not upload anything.</p></div>
+      <div class="card"><div class="ic">💸</div><h3>Free, for good</h3><p>No trial, no watermark, no account. Open source under the MIT licence.</p></div>
+      <div class="card"><div class="ic">🧭</div><h3>Made for everyone</h3><p>Clear buttons, a step-by-step guide, and keyboard shortcuts for when you want them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:820px">
+    <h2>Questions</h2>
+    <p class="sub">Need more? The <a href="https://github.com/wasiu-creator/cast-by-aceen#readme">illustrated user guide</a> walks through every screen.</p>
+    <details><summary>Is Cast really free?</summary><p>Yes. Cast is free and open source under the MIT licence. There's no watermark, time limit or account.</p></details>
+    <details><summary>Does Cast upload my recordings?</summary><p>No. Everything stays on your computer. You choose where to save and who to send things to.</p></details>
+    <details><summary>Which computers does it run on?</summary><p>Windows 10 and 11, and 64-bit Linux. A Mac version isn't available yet.</p></details>
+    <details><summary>Why does Windows warn me when I install it?</summary><p>Windows warns about new apps that don't have a paid publisher certificate yet. Click <b>More info</b>, then <b>Run anyway</b>. Only download Cast from this site or its GitHub page.</p></details>
+    <details><summary>Can I record my voice and my webcam?</summary><p>Yes. Turn on the microphone and the webcam on the Record page. You can even blur or replace the background behind you afterwards.</p></details>
+    <details><summary>How do I update or uninstall?</summary><p>To update, download the newest installer and run it. Your library is kept. To uninstall on Windows, go to Settings → Apps → Installed apps → Cast → Uninstall.</p></details>
+  </div>
+</section>
+
+<section class="dl" id="download">
+  <div class="wrap">
+    <h2>Download Cast</h2>
+    <p class="sub">Version 1.1.2 · Free · <a style="color:#fff" href="https://github.com/wasiu-creator/cast-by-aceen/releases/tag/v1.1.2">What's new</a></p>
+    <div class="grid3">
+      <div class="card"><h3>Windows</h3><p>Windows 10 and 11 · 115 MB</p><a class="btn btn-gold btn-sm" href="https://github.com/wasiu-creator/cast-by-aceen/releases/download/v1.1.2/Cast-Setup-1.1.2.exe">⬇ Download .exe</a></div>
+      <div class="card"><h3>Linux</h3><p>64-bit AppImage · 126 MB</p><a class="btn btn-gold btn-sm" href="https://github.com/wasiu-creator/cast-by-aceen/releases/download/v1.1.2/Cast-1.1.2-x86_64.AppImage">⬇ Download AppImage</a></div>
+      <div class="card"><h3>Mac</h3><p>Not available yet. Star the project on GitHub to hear when it is.</p><a class="btn btn-ghost btn-sm" href="https://github.com/wasiu-creator/cast-by-aceen">★ Star on GitHub</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 ACEEN · Cast is open source under the <a href="https://github.com/wasiu-creator/cast-by-aceen/blob/main/LICENSE">MIT licence</a></span>
+    <span><a href="https://github.com/wasiu-creator/cast-by-aceen#readme">User guide</a> · <a href="https://github.com/wasiu-creator/cast-by-aceen/issues">Report a problem</a> · <a href="https://github.com/wasiu-creator/cast-by-aceen/blob/main/docs/DEVELOPERS.md">Developers</a></span>
+  </div>
+</footer>
+
+<script>
+// Offer the visitor's own system first.
+(function () {
+  var ua = navigator.userAgent, base = 'https://github.com/wasiu-creator/cast-by-aceen/releases/download/v1.1.2/';
+  var linux = /Linux/.test(ua) && !/Android/.test(ua), mac = /Mac OS X|Macintosh/.test(ua) && !/iPhone|iPad/.test(ua);
+  var a = document.getElementById('primary'), l = document.getElementById('primary-label'), o = document.getElementById('other');
+  if (linux) {
+    a.href = base + 'Cast-1.1.2-x86_64.AppImage'; l.textContent = 'Download for Linux';
+    o.innerHTML = '64-bit AppImage · Also for <a href="' + base + 'Cast-Setup-1.1.2.exe">Windows</a> · Nothing is uploaded';
+  } else if (mac) {
+    a.href = '#download'; l.textContent = 'See downloads';
+    o.textContent = 'A Mac version is not available yet. Cast runs on Windows and Linux.';
+  }
+  // Copy buttons on the one-line installs
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.onclick = function () { navigator.clipboard.writeText(pre.firstChild.textContent).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }); };
+    pre.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>

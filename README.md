@@ -10,6 +10,8 @@
   <a href="https://github.com/wasiu-creator/cast-by-aceen/releases/download/v1.1.2/Cast-1.1.2-x86_64.AppImage"><b>⬇ Download for Linux</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/wasiu-creator/cast-by-aceen/releases/latest">All downloads</a>
+  &nbsp;·&nbsp;
+  <a href="https://wasiu-creator.github.io/cast-by-aceen/">Website</a>
 </p>
 
 <p align="center">
